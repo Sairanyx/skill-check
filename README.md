@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="public/logo.svg" alt="SkillCheck" height="52">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="public/logo.svg" alt="SkillCheck" height="52">
+  </picture>
 </p>
 
 <p align="center"><b>No CV. No cover letter. Just talk about your skills.</b><br>
@@ -216,7 +219,10 @@ This is a prototype. Scoring was tested only with synthetic answers, never with 
 
 ## Team
 
-Team SkillCheck: **Eduard Rednic** ([@Sairanyx](https://github.com/Sairanyx)) and **Chris Petaroudis**.
+SkillCheck was made by Team SkillCheck:
+
+- **Eduard Rednic**, [@Sairanyx](https://github.com/Sairanyx)
+- **Chris Petaroudis**, [@DrEverything](https://github.com/DrEverything)
 
 ## License
 
