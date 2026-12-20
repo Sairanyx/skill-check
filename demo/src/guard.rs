@@ -1,5 +1,5 @@
 //! Privacy guard: every candidate answer is pseudonymised BEFORE any Gemini model reads it.
-//! Same two layers as the SkillCheck platform (dev branch, src/lib/ai/guard.ts):
+//! Same two layers as the SkillCheck platform (src/lib/ai/guard.ts):
 //! 1. fixed patterns for emails, phone numbers and web addresses,
 //! 2. Gemma 4 26B on our own GPU server in Finland (Verda) for names, employers, schools, places,
 //!    and everything the Finnish Non-Discrimination Act protects (age, origin, gender, health, family...).

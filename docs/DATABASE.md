@@ -5,7 +5,7 @@
 | Layer | What it is | In this project |
 |---|---|---|
 | **PostgreSQL 18** | The database engine: stores tables and rows, enforces rules (keys, triggers) | Our only database. Extension **pgvector** enabled for similarity search |
-| **Aiven** | Managed hosting for Postgres: backups, high availability, security updates, monitoring | Service `pg-20d0a38b`, Google Cloud **europe-north1 (Hamina, Finland)**, 2 nodes, 14-day point-in-time backups |
+| **Aiven** | Managed hosting for Postgres: backups, high availability, security updates, monitoring | Google Cloud **europe-north1 (Hamina, Finland)**, 2 nodes, 14-day point-in-time backups |
 | **Drizzle ORM** | A TypeScript library in our code. Tables are defined in code. Queries are type-checked | `src/db/schema.ts` (tables), `src/db/index.ts` (connection), used by every service |
 | **drizzle-kit** | Command-line tool that applies `schema.ts` to the database and opens a browser viewer | `npm run db:push`, `npm run db:studio` |
 
@@ -172,7 +172,7 @@ erDiagram
 | Change a table | Edit `src/db/schema.ts`, then `npm run db:push` |
 | Re-apply audit triggers | `npm run db:audit` |
 | Fresh demo data | `npm run db:reset -- --yes && npm run db:seed` |
-| Metrics, backups, users, IP allowlist | console.aiven.io → `pg-20d0a38b` |
+| Metrics, backups, users, IP allowlist | The Aiven console |
 
 **Conventions:** primary keys are random UUIDs (text). Every table has a `created_at`. JSON columns (`jsonb`) hold structured data that is read as a whole (answers, rubric, anchors). Foreign keys use `ON DELETE CASCADE` only where the child cannot exist alone. Audit tables never cascade.
 

@@ -52,3 +52,4 @@ __pycache__/
 
 # Written by next dev for AI coding tools, not part of the project
 AGENTS.md
+.claude/
