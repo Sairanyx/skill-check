@@ -11,12 +11,12 @@ Fair, supervised skill checks for recruitment events.</p>
 <p align="center">
   <a href="https://github.com/Sairanyx/skill-check/actions/workflows/ci.yml"><img src="https://github.com/Sairanyx/skill-check/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-003580" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/Junction%202026-4th%20place-003580" alt="Junction 2026, 4th place">
+  <img src="https://img.shields.io/badge/built%20at-Junction%202026-003580" alt="Built at Junction 2026">
 </p>
 
 ![A finished skill check: the score, the recommendation and the verdicts of three AI models](docs/assets/screenshots/result.png)
 
-> **A hackathon project that took 4th place.** Two people built SkillCheck in one weekend at [Junction 2026](https://www.hackjunction.com) (13 to 15 November) for the City of Espoo challenge "Rethinking Recruitment". It ran on rented cloud GPUs that are now switched off, so there is no live site. All people and companies in it are synthetic.
+> **A hackathon project.** Two people built SkillCheck in one weekend at [Junction 2026](https://www.hackjunction.com) (13 to 15 November) for the City of Espoo challenge "Rethinking Recruitment". It ran on rented cloud GPUs that are now switched off, so there is no live site. All people and companies in it are synthetic.
 
 ## The problem
 
