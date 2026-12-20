@@ -219,7 +219,10 @@ This is a prototype. Scoring was tested only with synthetic answers, never with 
 
 ## Team
 
-Team SkillCheck: **Eduard Rednic** ([@Sairanyx](https://github.com/Sairanyx)) and **Chris Petaroudis**.
+SkillCheck was made by Team SkillCheck:
+
+- **Eduard Rednic**, [@Sairanyx](https://github.com/Sairanyx)
+- **Chris Petaroudis**, [@DrEverything](https://github.com/DrEverything)
 
 ## License
 
