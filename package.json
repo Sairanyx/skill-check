@@ -1,6 +1,13 @@
 {
   "name": "skill-check",
   "version": "0.1.0",
+  "description": "Fair, supervised skill checks for recruitment events. Built at Junction 2026 for the City of Espoo challenge.",
+  "license": "MIT",
+  "author": "Team SkillCheck: Eduard Rednic and Chris Petaroudis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sairanyx/skill-check.git"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",

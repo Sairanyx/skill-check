@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SkillCheck booth: every command.
+"""SkillCheck demo: every command.
 
     python run.py dev            server + frontend locally → http://localhost:5180
     python run.py deploy test    git pull, build, run on the server → https://<test domain>
@@ -23,8 +23,8 @@ import urllib.request
 from pathlib import Path
 
 # ── Change these to move the site ───────────────────────────────────────────
-SERVER = "root@65.108.32.183"                 # ssh target that runs the site
-DOMAINS = {"prod": "skillcheck.fi", "test": "junction.monada.foundation"}
+SERVER = os.environ.get("SKILLCHECK_SERVER", "root@your-server")  # ssh target that runs the site
+DOMAINS = {"prod": "skillcheck.example", "test": "test.skillcheck.example"}
 # ─────────────────────────────────────────────────────────────────────────────
 
 ROOT = Path(__file__).resolve().parent

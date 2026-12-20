@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // The demo is a separate SvelteKit and Rust app.
+    "demo/**",
     "next-env.d.ts",
   ]),
 ]);
