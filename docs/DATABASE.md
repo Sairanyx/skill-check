@@ -14,6 +14,7 @@ The web app (laptop or Verda server) connects to Aiven over an **encrypted** con
 ## Entity relationship diagram
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffffff','primaryTextColor':'#0b1b33','primaryBorderColor':'#003580','secondaryColor':'#dce8f8','tertiaryColor':'#f3f7fd','lineColor':'#4478c8','edgeLabelBackground':'#dce8f8','clusterBkg':'#f3f7fd','clusterBorder':'#003580','titleColor':'#003580','actorBkg':'#003580','actorBorder':'#001a40','actorTextColor':'#ffffff','actorLineColor':'#4478c8','signalColor':'#4478c8','signalTextColor':'#4478c8','labelBoxBkgColor':'#dce8f8','labelBoxBorderColor':'#003580','labelTextColor':'#0b1b33','loopTextColor':'#4478c8','sequenceNumberColor':'#ffffff','attributeBackgroundColorOdd':'#ffffff','attributeBackgroundColorEven':'#f3f7fd'}}}%%
 erDiagram
   user ||--o{ session : "logs in"
   user ||--o{ account : "password hash"
