@@ -1,7 +1,4 @@
-# Every push and pull request: lint, typecheck, unit tests, production build.
-# Runs on CRACI runners (repository variable RUNNER=craci). Without the variable it falls back to GitHub runners.
-# To change it, set the repository variable RUNNER
-# (Settings → Secrets and variables → Actions → Variables) to the runner label CRACI gives you.
+# Every push to main and every pull request: lint, typecheck, unit tests, production build.
 name: CI
 on:
   push:
@@ -11,7 +8,7 @@ on:
 
 jobs:
   check:
-    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       # Placeholders: the build and tests need no real database, keys or AI.

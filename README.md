@@ -8,12 +8,12 @@ Fair, supervised skill checks for recruitment events.</p>
 <p align="center">
   <a href="https://github.com/Sairanyx/skill-check/actions/workflows/ci.yml"><img src="https://github.com/Sairanyx/skill-check/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-003580" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/built%20at-Junction%202026-003580" alt="Built at Junction 2026">
+  <img src="https://img.shields.io/badge/Junction%202026-4th%20place-003580" alt="Junction 2026, 4th place">
 </p>
 
 ![A finished skill check: the score, the recommendation and the verdicts of three AI models](docs/assets/screenshots/result.png)
 
-> **A hackathon project.** Two people built SkillCheck in one weekend at [Junction 2026](https://www.hackjunction.com) (13 to 15 November) for the City of Espoo challenge "Rethinking Recruitment". It ran on rented cloud GPUs that are now switched off, so there is no live site. All people and companies in it are synthetic.
+> **A hackathon project that took 4th place.** Two people built SkillCheck in one weekend at [Junction 2026](https://www.hackjunction.com) (13 to 15 November) for the City of Espoo challenge "Rethinking Recruitment". It ran on rented cloud GPUs that are now switched off, so there is no live site. All people and companies in it are synthetic.
 
 ## The problem
 
@@ -30,12 +30,23 @@ Before the event, each jobseeker talks through one real task from a company on a
 5. **People decide.** The company sees an alias and the evidence, and chooses whom to meet.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffffff','primaryTextColor':'#0b1b33','primaryBorderColor':'#003580','secondaryColor':'#dce8f8','tertiaryColor':'#f3f7fd','lineColor':'#4478c8','edgeLabelBackground':'#dce8f8','clusterBkg':'#f3f7fd','clusterBorder':'#003580','titleColor':'#003580','actorBkg':'#003580','actorBorder':'#001a40','actorTextColor':'#ffffff','actorLineColor':'#4478c8','signalColor':'#4478c8','signalTextColor':'#4478c8','labelBoxBkgColor':'#dce8f8','labelBoxBorderColor':'#003580','labelTextColor':'#0b1b33','loopTextColor':'#4478c8','sequenceNumberColor':'#ffffff','attributeBackgroundColorOdd':'#ffffff','attributeBackgroundColorEven':'#f3f7fd'}}}%%
 flowchart LR
   A["Answer"] --> G["Gemma 4 removes<br/>personal details"]
   G --> P["Three Gemini 4 models<br/>interview and score"]
   P --> R["Result with<br/>checked quotes"]
   R --> H{"People decide"}
   H --> S["Sit-down at<br/>the event"]
+
+  classDef people fill:#dce8f8,stroke:#003580,color:#0b1b33
+  classDef ours fill:#ffffff,stroke:#003580,color:#0b1b33
+  classDef guard fill:#001a40,stroke:#001a40,color:#ffffff
+  classDef gemini fill:#003580,stroke:#001a40,color:#ffffff
+  classDef store fill:#f3f4f6,stroke:#5b6577,color:#0b1b33
+  class A,R ours
+  class G guard
+  class P gemini
+  class H,S people
 ```
 
 ## What it looks like
@@ -62,6 +73,76 @@ flowchart LR
 | Privacy guard | Gemma 4 26B-A4B-it | Verda GPU server, Finland |
 | Interview and scoring | Gemini 4 Hydrogen, Argon and Carbon | Google, pseudonymised text only |
 | Speech to text | Whisper large-v3-turbo | Verda GPU server, Finland |
+
+## Architecture: how it ran during the hackathon
+
+One GPU server in Finland ran everything except the database and Gemini. Only Caddy was open to the internet.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffffff','primaryTextColor':'#0b1b33','primaryBorderColor':'#003580','secondaryColor':'#dce8f8','tertiaryColor':'#f3f7fd','lineColor':'#4478c8','edgeLabelBackground':'#dce8f8','clusterBkg':'#f3f7fd','clusterBorder':'#003580','titleColor':'#003580','actorBkg':'#003580','actorBorder':'#001a40','actorTextColor':'#ffffff','actorLineColor':'#4478c8','signalColor':'#4478c8','signalTextColor':'#4478c8','labelBoxBkgColor':'#dce8f8','labelBoxBorderColor':'#003580','labelTextColor':'#0b1b33','loopTextColor':'#4478c8','sequenceNumberColor':'#ffffff','attributeBackgroundColorOdd':'#ffffff','attributeBackgroundColorEven':'#f3f7fd'}}}%%
+flowchart TB
+  B["Browser<br/>jobseeker, company, City staff"]
+
+  subgraph FI["Finland"]
+    subgraph VM["Verda server, one A100 80 GB, Docker Compose"]
+      CADDY["Caddy<br/>HTTPS and routing"]
+      APP["Platform<br/>Next.js 16, three portals, API"]
+      PANEL["Interview panel<br/>Rust service"]
+      DEMO["Demo<br/>Rust server, SvelteKit"]
+      GEMMA["Gemma 4 26B on vLLM<br/>privacy guard"]
+      WHISPER["Whisper large-v3-turbo on vLLM<br/>speech to text"]
+      FILES[("JSON files<br/>demo interviews")]
+    end
+    PG[("Aiven PostgreSQL<br/>accounts, bookings, answers,<br/>decisions, audit log")]
+  end
+
+  subgraph GOOGLE["Google cloud"]
+    GEMINI["Gemini 4<br/>Hydrogen, Argon, Carbon"]
+  end
+
+  B -->|HTTPS| CADDY
+  CADDY -->|"/en, /fi, /sv and platform API"| APP
+  CADDY -->|"front page and demo API"| DEMO
+  APP -->|audio| WHISPER
+  APP -->|raw answer| GEMMA
+  APP -->|pseudonymised answer| PANEL
+  APP --> PG
+  PANEL --> PG
+  DEMO -->|raw answer| GEMMA
+  DEMO --> FILES
+  PANEL -->|pseudonymised text only| GEMINI
+  DEMO -->|pseudonymised text only| GEMINI
+
+  classDef people fill:#dce8f8,stroke:#003580,color:#0b1b33
+  classDef ours fill:#ffffff,stroke:#003580,color:#0b1b33
+  classDef guard fill:#001a40,stroke:#001a40,color:#ffffff
+  classDef gemini fill:#003580,stroke:#001a40,color:#ffffff
+  classDef store fill:#f3f4f6,stroke:#5b6577,color:#0b1b33
+  class B people
+  class CADDY,APP,PANEL,DEMO,WHISPER ours
+  class GEMMA guard
+  class GEMINI gemini
+  class PG,FILES store
+```
+
+The [architecture page](docs/ARCHITECTURE.md) has the detailed diagrams: one answer step by step, how a result becomes a decision, and who can see what.
+
+## The weekend in short
+
+| When | What |
+|---|---|
+| **Saturday 06:00** | First code. Gemma and Whisper running on the Verda GPU |
+| **Saturday 12:00** | Gemma 4 12B replaced by 26B, which separated strong and weak answers better |
+| **Saturday 16:00** | A second GPU server added for Mistral Small, so models from different companies could score |
+| **Saturday 22:00** | The interview panel of three Gemini 4 models joined the platform and later replaced the other judges |
+| **Sunday 07:45** | Platform and demo live together on one server at skillcheck.fi |
+| **Sunday 10:00** | Submission deadline |
+
+**What we learned**
+- Gemma refused Finnish and Swedish audio in our tests, so Whisper did the speech.
+- A panel turn took 20 to 60 seconds because the models think before every question. The design had to show that clearly.
+- A full disk once made deploys silently keep the old version. After that the deploy script failed loudly and cleaned up after itself.
+- The GPU server cost about 2 euros per hour, which is why it is off now.
 
 ## How the implementation works
 
