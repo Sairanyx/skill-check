@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="public/logo.svg" alt="SkillCheck" height="52">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="public/logo.svg" alt="SkillCheck" height="52">
+  </picture>
 </p>
 
 <p align="center"><b>No CV. No cover letter. Just talk about your skills.</b><br>
