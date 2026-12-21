@@ -227,3 +227,7 @@ SkillCheck was made by Team SkillCheck:
 ## License
 
 The code is under the [MIT license](LICENSE). The City of Espoo name and logo belong to the City of Espoo and are not covered by it. SkillCheck is not an official City of Espoo service.
+
+---
+
+Part of my portfolio. More projects and my studies: [journey-to-ai-robotics](https://github.com/Sairanyx/journey-to-ai-robotics)
